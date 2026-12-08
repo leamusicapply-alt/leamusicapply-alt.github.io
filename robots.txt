@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leamusicapply-alt.github.io/sitemap.xml
+Sitemap: https://leamusicapply-alt.github.io/global/sitemap.xml
