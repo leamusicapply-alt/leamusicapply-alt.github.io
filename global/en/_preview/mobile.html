@@ -14,7 +14,7 @@
 (function(){
   var m = location.search.match(/[?&]h=([^&]+)/);
   var h = m ? decodeURIComponent(m[1]) : '';
-  document.getElementById('phone').src = '/global/en/' + (h ? '#' + h : '');
+  document.getElementById('phone').src = '/global/en/?b=' + Date.now() + (h ? '#' + h : '');
 })();
 </script>
 </body>
