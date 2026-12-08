@@ -525,6 +525,11 @@
     .js .reveal{opacity:1;transform:none}
   }
 
+  /* English headline scale — Latin lines are longer than the Chinese pages */
+  .hero h1{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.22}
+  .final h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+  .sec-head h2{font-size:clamp(1.55rem,3.1vw,2.35rem)}
+
   @media print{
     .site-head,.mobile-cta,.hero::before,.pricing::before{display:none}
     body{background:#fff}
