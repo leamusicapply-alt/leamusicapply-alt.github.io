@@ -966,7 +966,7 @@
     var ladder = $('#ladder');
     ladder.innerHTML = TIERS.map(function(tt){
       var cls = p >= tt.min ? (t.name === tt.name ? 'on' : 'done') : '';
-      return '<li class="'+cls+'"><b>'+tt.icon+'</b> '+tt.name+' <span style="opacity:.65">'+tt.min+'%</span></li>';
+      return '<li class="'+cls+'" title="'+tt.min+'%부터"><b>'+tt.icon+'</b> '+tt.name+'</li>';
     }).join('');
 
     $('#mPct').textContent = String(p);
