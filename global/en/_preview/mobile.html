@@ -5,17 +5,13 @@
 <title>EN mobile preview</title>
 <style>
   html,body{margin:0;padding:0;background:#888}
-  iframe{display:block;width:390px;height:844px;border:0;background:#fff}
+  iframe{display:block;width:390px;height:8200px;border:0;background:#fff}
 </style>
 </head>
 <body>
 <iframe id="phone" src="/global/en/" title="English page at phone width"></iframe>
 <script>
-(function(){
-  var m = location.search.match(/[?&]h=([^&]+)/);
-  var h = m ? decodeURIComponent(m[1]) : '';
-  document.getElementById('phone').src = '/global/en/?b=' + Date.now() + (h ? '#' + h : '');
-})();
+(function(){ document.getElementById('phone').src = '/global/en/?b=' + Date.now(); })();
 </script>
 </body>
 </html>
