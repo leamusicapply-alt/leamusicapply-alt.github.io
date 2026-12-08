@@ -6,6 +6,9 @@
 <title>꿈사자 독일 음대 원서 대행 · 2027/28 겨울학기 | 베를린</title>
 <meta name="description" content="꿈사자 독일 음대 원서 대행 — 베를린 한스 아이슬러 국립음대 재학생이 직접 챙기는 2027/28 겨울학기 독일 음대 원서 접수 대행. 포털 가입, 독일어 입력, 서류 규격·용량 변환, 학교별 최신 요강과 마감일 정리까지. 학사·석사·최고연주자과정·예비과정. 주요 독일 음대 원서비·겨울학기 접수 시기 참고표 수록.">
 <meta name="theme-color" content="#0F1B2D">
+<link rel="alternate" hreflang="ko" href="https://leamusicapply-alt.github.io/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://leamusicapply-alt.github.io/tw/">
+<link rel="alternate" hreflang="x-default" href="https://leamusicapply-alt.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="꿈사자 독일 음대 원서 대행 · 2027/28 겨울학기">
@@ -109,7 +112,19 @@
   .btn-outline-light:hover{border-color:rgba(246,241,231,.7);background:rgba(246,241,231,.07);transform:translateY(-1px)}
   .btn-sm{padding:10px 18px;font-size:13px}
   .head-cta{display:inline-flex}
-  @media(max-width:880px){.head-nav{display:none}}
+  .head-tools{display:flex;align-items:center;gap:22px}
+  .lang-switch{
+    display:inline-flex;align-items:stretch;flex:none;
+    border:1px solid var(--line);border-radius:2px;overflow:hidden;
+    font-size:12px;letter-spacing:.02em;line-height:1;
+  }
+  .lang-switch a,.lang-switch span{
+    display:inline-flex;align-items:center;padding:6px 10px;text-decoration:none;white-space:nowrap;
+  }
+  .lang-switch a{color:var(--muted);transition:color .2s,background-color .2s}
+  .lang-switch a:hover{color:var(--navy);background:rgba(15,27,45,.05)}
+  .lang-switch [aria-current="page"]{background:var(--navy);color:var(--ivory);font-weight:600}
+  @media(max-width:880px){.head-nav{display:none}.head-tools{gap:14px}.lang-switch{font-size:11.5px}.lang-switch a,.lang-switch span{padding:6px 8px}}
 
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;padding:clamp(46px,8vw,96px) 0 clamp(38px,5vw,56px)}
@@ -522,18 +537,24 @@
       <span class="brand-ko">꿈사자 독일 음대 원서 대행</span>
       <span class="brand-meta">Berlin · 2027/28</span>
     </a>
-    <nav class="head-nav" aria-label="주요 섹션">
-      <a href="prep/">준비율 계산기</a>
-      <a href="#service">서비스</a>
-      <a href="#process">진행 절차</a>
-      <a href="#pricing">가격</a>
-      <a href="#fees">원서비·일정</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-primary btn-sm head-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe_XRJcRoxatkO4M-5_CjJeAH4T7WVHqSmXtSF751IjXPq8EA/viewform" target="_blank" rel="noopener noreferrer">
-      신청하기
-      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
+    <div class="head-tools">
+      <nav class="head-nav" aria-label="주요 섹션">
+        <a href="prep/">준비율 계산기</a>
+        <a href="#service">서비스</a>
+        <a href="#process">진행 절차</a>
+        <a href="#pricing">가격</a>
+        <a href="#fees">원서비·일정</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="언어 선택">
+        <span aria-current="page">한국어</span>
+        <a href="tw/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a>
+      </div>
+      <a class="btn btn-primary btn-sm head-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe_XRJcRoxatkO4M-5_CjJeAH4T7WVHqSmXtSF751IjXPq8EA/viewform" target="_blank" rel="noopener noreferrer">
+        신청하기
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
   </div>
 </header>
 
@@ -988,6 +1009,7 @@
         <a href="#fees">원서비·일정</a>
         <a href="#faq">FAQ</a>
         <a href="prep/">보딩패스 · 준비율 계산기</a>
+        <a href="tw/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSe_XRJcRoxatkO4M-5_CjJeAH4T7WVHqSmXtSF751IjXPq8EA/viewform" target="_blank" rel="noopener noreferrer">신청 폼</a>
         <a href="mailto:leamusic.apply@gmail.com">leamusic.apply@gmail.com</a>
       </nav>
