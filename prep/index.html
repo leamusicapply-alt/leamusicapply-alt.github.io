@@ -61,6 +61,7 @@
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
   .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad);position:relative;z-index:1}
+  main[id],section[id]{scroll-margin-top:84px}
 
   /* ---------- header ---------- */
   .site-head{
@@ -102,7 +103,7 @@
   .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);flex:none}
   .hero h1{font-size:clamp(33px,6.6vw,56px);margin-top:14px;letter-spacing:-.03em}
   .hero h1 em{font-style:normal;color:var(--gold-ink)}
-  .lede{max-width:58ch;color:var(--muted);margin-top:14px;font-size:clamp(14.5px,1.6vw,16.5px);line-height:1.75}
+  .lede{max-width:660px;color:var(--muted);margin-top:14px;font-size:clamp(14.5px,1.6vw,16.5px);line-height:1.75}
 
   .dash{
     display:grid;grid-template-columns:1fr;margin-top:clamp(22px,3.6vw,32px);
@@ -119,7 +120,7 @@
   .dash-day::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border:1px solid rgba(176,138,74,.22);border-radius:50%}
   .k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,231,.62);font-weight:700}
   .dday{font-family:var(--serif);font-size:clamp(56px,12vw,96px);line-height:.92;letter-spacing:-.045em;color:#FBF7EE;margin-top:2px}
-  .dday .pre{font-size:.42em;letter-spacing:-.01em;color:var(--gold-soft);margin-right:2px;vertical-align:.28em}
+  .dday .pre{font-size:.4em;letter-spacing:-.01em;color:var(--gold-soft);margin-right:3px;vertical-align:baseline}
   .dash-day .when{font-size:13.5px;color:rgba(246,241,231,.82);margin-top:6px}
   .dash-day .when b{color:#fff;font-weight:600}
   .dash-day .sem{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
@@ -328,6 +329,12 @@
   .pass-side .btn{margin-top:14px;width:100%}
   .pass-side .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}
   .pass-side .mini span{padding:4px 9px;border:1px solid var(--line);border-radius:99px;background:var(--paper)}
+  @media(max-width:400px){
+    .pass-name{font-size:19px}
+    .route .c{font-size:21px}
+    .pass-grid-3 .pass-val{font-size:12px}
+    .pass-main{padding:16px 14px}
+  }
 
   /* ---------- footer ---------- */
   .site-foot{margin-top:clamp(44px,7vw,76px);border-top:1px solid var(--line);background:rgba(237,228,211,.45);padding:30px 0 34px}
@@ -1336,8 +1343,8 @@
       ctx.fillStyle = '#D9B678';
       rr(ctx, bx, by, Math.max(10, bw * p / 100), bh, 7); ctx.fill();
     }
-    txt(ctx, t.icon + ' ' + t.name, bx, by + 62, fitText(ctx, t.icon + ' ' + t.name, 330, 30, 600, '"Segoe UI","Apple SD Gothic Neo",Roboto,sans-serif'), 'rgba(246,241,231,.85)');
-    txt(ctx, majorsSubtitle(), bx, by - 34, font(18, 600, '"Segoe UI","Apple SD Gothic Neo",Roboto,sans-serif'), 'rgba(246,241,231,.42)');
+    txt(ctx, t.icon + ' ' + t.name, bx, by + 74, fitText(ctx, t.icon + ' ' + t.name, 340, 32, 600, '"Segoe UI","Apple SD Gothic Neo",Roboto,sans-serif'), 'rgba(246,241,231,.85)');
+    txt(ctx, majorsSubtitle() + ' · ' + inst(state.inst).short, bx, by - 42, font(18, 600, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.38)');
 
     // barcode
     barcode(ctx, tx + 690, dy + 60, 190, 78, 13 + p);
