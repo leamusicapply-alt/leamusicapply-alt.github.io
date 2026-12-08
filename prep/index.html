@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>독일 음대 입시 보딩패스 · 실시간 준비율 | 2027/28</title>
+<meta name="description" content="닉네임과 목표만 넣으면 D-Day와 준비율이 실시간으로 계산되는 독일 음대 입시 준비 웹앱. 목표 음대 최대 5곳, 공통 레퍼토리, 4단계 체크리스트, 인스타용 보딩패스 카드까지 로그인 없이 무료.">
+<meta name="theme-color" content="#0F1B2D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="독일 음대 입시 보딩패스 · 실시간 준비율">
+<meta property="og:description" content="체크할수록 올라가는 내 준비율, D-Day, 공통 레퍼토리, 인스타용 보딩패스 카드. 로그인 없이 바로.">
+<meta property="og:url" content="https://leamusicapply-alt.github.io/prep/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F1B2D'/%3E%3Ccircle cx='32' cy='26' r='9' fill='none' stroke='%23B08A4A' stroke-width='3'/%3E%3Cpath d='M41 26v18' stroke='%23B08A4A' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ivory:#F6F1E7;
+    --ivory-deep:#EDE4D3;
+    --paper:#FCFAF4;
+    --navy:#0F1B2D;
+    --navy-soft:#1B2A44;
+    --ink:#16233A;
+    --muted:#5B6474;
+    --gold:#B08A4A;
+    --gold-soft:#D9B678;
+    --gold-ink:#7A5A22;
+    --line:rgba(15,27,45,.14);
+    --line-soft:rgba(15,27,45,.08);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman","AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Batang,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    --wrap:1080px;
+    --pad:clamp(20px,4.5vw,40px);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.7;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(1100px 520px at 82% -8%,rgba(176,138,74,.13),transparent 62%),
+      radial-gradient(900px 600px at -10% 110%,rgba(15,27,45,.05),transparent 60%);
+  }
+  img,svg,canvas{max-width:100%}
+  a{color:inherit}
+  p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+  h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.22}
+  ::selection{background:rgba(176,138,74,.28)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+  .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad);position:relative;z-index:1}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,241,231,.92);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+  .brand{display:flex;flex-direction:column;gap:3px;text-decoration:none;line-height:1}
+  .brand-ko{font-family:var(--serif);font-size:16.5px;letter-spacing:-.01em;color:var(--navy)}
+  .brand-meta{font-size:9.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+  .head-nav{display:flex;align-items:center;gap:22px}
+  .head-nav a{text-decoration:none;font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+  .head-nav a:hover{color:var(--navy);border-color:var(--gold)}
+  @media(max-width:900px){.head-nav{display:none}}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--sans);font-size:14.5px;font-weight:650;letter-spacing:-.005em;
+    padding:14px 24px;border-radius:3px;text-decoration:none;border:1px solid transparent;
+    transition:transform .18s ease,background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .25s ease;
+    white-space:nowrap;cursor:pointer;
+  }
+  .btn svg{flex:none;transition:transform .18s ease}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-primary{background:var(--navy);color:var(--ivory);box-shadow:0 12px 26px -18px rgba(15,27,45,.9)}
+  .btn-primary:hover{background:#18283F;transform:translateY(-1px);box-shadow:0 18px 34px -20px rgba(15,27,45,.9)}
+  .btn-gold{background:var(--gold);color:#120E06;box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}
+  .btn-gold:hover{background:#C09753;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:rgba(15,27,45,.28)}
+  .btn-ghost:hover{border-color:var(--navy);background:rgba(15,27,45,.04)}
+  .btn-sm{padding:10px 18px;font-size:13px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(32px,5.5vw,60px) 0 clamp(8px,2vw,16px)}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);flex:none}
+  .hero h1{font-size:clamp(33px,6.6vw,56px);margin-top:14px;letter-spacing:-.03em}
+  .hero h1 em{font-style:normal;color:var(--gold-ink)}
+  .lede{max-width:58ch;color:var(--muted);margin-top:14px;font-size:clamp(14.5px,1.6vw,16.5px);line-height:1.75}
+
+  .dash{
+    display:grid;grid-template-columns:1fr;margin-top:clamp(22px,3.6vw,32px);
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    box-shadow:0 40px 70px -60px rgba(15,27,45,.9);
+  }
+  @media(min-width:840px){.dash{grid-template-columns:minmax(0,.92fr) minmax(0,1.2fr)}}
+
+  .dash-day{
+    padding:clamp(22px,3.4vw,32px) clamp(22px,3.4vw,34px);
+    background:radial-gradient(600px 300px at 85% 0%,rgba(176,138,74,.22),transparent 65%),linear-gradient(150deg,#13213A,#0F1B2D 55%);
+    color:var(--ivory);display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative;overflow:hidden;
+  }
+  .dash-day::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border:1px solid rgba(176,138,74,.22);border-radius:50%}
+  .k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,231,.62);font-weight:700}
+  .dday{font-family:var(--serif);font-size:clamp(56px,12vw,96px);line-height:.92;letter-spacing:-.045em;color:#FBF7EE;margin-top:2px}
+  .dday .pre{font-size:.42em;letter-spacing:-.01em;color:var(--gold-soft);margin-right:2px;vertical-align:.28em}
+  .dash-day .when{font-size:13.5px;color:rgba(246,241,231,.82);margin-top:6px}
+  .dash-day .when b{color:#fff;font-weight:600}
+  .dash-day .sem{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+
+  .dash-prep{padding:clamp(22px,3.4vw,32px) clamp(22px,3.4vw,34px);display:flex;flex-direction:column;justify-content:center}
+  .prep-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .pct{font-family:var(--serif);font-size:clamp(46px,9vw,66px);line-height:.95;color:var(--navy);letter-spacing:-.04em}
+  .pct small{font-size:.4em;letter-spacing:0;color:var(--muted);margin-left:2px}
+  .tier-chip{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;
+    background:rgba(176,138,74,.13);border:1px solid rgba(176,138,74,.42);color:var(--gold-ink);
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  }
+  .bar{height:10px;background:rgba(15,27,45,.08);border-radius:99px;margin-top:16px;overflow:hidden;position:relative}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8E6B32,var(--gold) 55%,var(--gold-soft));transition:width .55s cubic-bezier(.2,.7,.2,1)}
+  .bar-meta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+  .bar-meta b{color:var(--navy);font-weight:700}
+  .ladder{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .ladder li{
+    display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);
+    padding:5px 9px;border-radius:3px;border:1px solid transparent;background:rgba(15,27,45,.035);line-height:1.3;
+  }
+  .ladder li b{font-weight:600}
+  .ladder li.on{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+  .ladder li.done{background:rgba(176,138,74,.14);color:var(--gold-ink);border-color:rgba(176,138,74,.35)}
+  .next-hint{margin-top:12px;font-size:12px;color:var(--muted)}
+  .next-hint b{color:var(--gold-ink);font-weight:700}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media(min-width:840px){.fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .field label{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px}
+  .field input,.field select{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:3px;
+    background:var(--paper);font:inherit;font-size:14.5px;color:var(--ink);
+    transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none;
+  }
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B6474' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,138,74,.16)}
+  .field input::placeholder{color:rgba(91,100,116,.6)}
+  .save-note{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:11.5px;color:var(--muted)}
+  .save-note svg{flex:none;color:var(--gold)}
+
+  /* ---------- sections ---------- */
+  .sec{padding:clamp(40px,6vw,66px) 0 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+  .sec-head .tt{max-width:62ch}
+  .sec-num{font-size:10.5px;letter-spacing:.22em;color:var(--gold-ink);font-weight:700;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(23px,3.6vw,33px);margin-top:8px}
+  .sec-head p{color:var(--muted);margin-top:8px;font-size:14.5px;line-height:1.7}
+  .count-pill{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);
+    border-radius:99px;background:var(--paper);font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap;
+  }
+  .count-pill b{color:var(--gold-ink)}
+
+  /* ---------- schools ---------- */
+  .schools{display:grid;grid-template-columns:1fr;gap:9px}
+  @media(min-width:620px){.schools{grid-template-columns:1fr 1fr}}
+  @media(min-width:980px){.schools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .school{
+    position:relative;display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start;
+    padding:13px 15px;background:var(--paper);border:1px solid var(--line);border-radius:5px;
+    cursor:pointer;transition:border-color .18s,background-color .18s,transform .18s,box-shadow .18s;
+  }
+  .school:hover{border-color:rgba(15,27,45,.32);transform:translateY(-1px)}
+  .school input[type=checkbox]{
+    appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin:2px 0 0;
+    border:1.5px solid rgba(15,27,45,.34);border-radius:3px;background:#fff;cursor:pointer;position:relative;
+    transition:background-color .15s,border-color .15s;
+  }
+  .school input[type=checkbox]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .school input[type=checkbox]:checked{background:var(--navy);border-color:var(--navy)}
+  .school input[type=checkbox]:checked::after{
+    content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;
+    border:1.8px solid var(--gold-soft);border-top:0;border-left:0;transform:rotate(42deg);
+  }
+  .school:has(input:checked){border-color:var(--navy);background:#FBF8F0;box-shadow:inset 0 0 0 1px rgba(15,27,45,.55)}
+  .school-name{display:block;font-size:14px;font-weight:650;line-height:1.45;letter-spacing:-.015em}
+  .school-de{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:1px}
+  .school-foot{display:flex;align-items:center;gap:7px;margin-top:7px;flex-wrap:wrap}
+  .badge{display:inline-block;font-size:9.5px;letter-spacing:.09em;padding:2px 7px;border-radius:99px;font-weight:800;text-transform:uppercase;line-height:1.5}
+  .badge.muvac{background:rgba(15,27,45,.09);color:var(--navy)}
+  .badge.own{background:rgba(176,138,74,.17);color:var(--gold-ink)}
+  .school-city{font-size:11px;color:var(--muted)}
+  .school.full{opacity:.42}
+  .school.full:hover{transform:none;border-color:var(--line)}
+
+  /* ---------- repertoire ---------- */
+  .rep-grid{display:grid;gap:20px}
+  @media(min-width:920px){.rep-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}}
+  .rep-lead{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:12px 15px;border:1px dashed var(--line);border-radius:5px;background:rgba(252,250,244,.7);
+    font-size:13.5px;color:var(--muted);margin-bottom:12px;
+  }
+  .rep-lead b{color:var(--navy);font-weight:700}
+  .rep-list{display:grid;gap:9px}
+  .rep-item{
+    display:grid;grid-template-columns:auto 1fr;gap:15px;padding:15px 17px;
+    background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;
+  }
+  .rep-n{font-family:var(--serif);font-size:23px;line-height:1;color:rgba(15,27,45,.3);padding-top:1px}
+  .rep-item h3{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rep-tag{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--gold-ink);background:rgba(176,138,74,.13);border:1px solid rgba(176,138,74,.3);padding:1px 6px;border-radius:99px}
+  .rep-item .pieces{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.65}
+  .rep-item .note{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-soft);line-height:1.6}
+  .side{display:grid;gap:12px;align-content:start}
+  .side-card{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:16px 17px}
+  .side-card h3{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .side-list{margin-top:9px}
+  .side-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line-soft);font-size:13px;line-height:1.5}
+  .side-list li:last-child{border-bottom:0;padding-bottom:0}
+  .side-list .nm{color:var(--ink);font-weight:600}
+  .side-empty{font-size:13px;color:var(--muted);margin-top:8px}
+  .portal-split{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .portal-split span{font-size:11.5px;padding:5px 10px;border-radius:3px;background:rgba(15,27,45,.05);color:var(--navy);font-weight:600}
+  .disclaimer{font-size:12px;line-height:1.65;color:#5f4b28;background:rgba(176,138,74,.1);border:1px solid rgba(176,138,74,.3);padding:11px 13px;border-radius:4px;margin-top:12px}
+  .disclaimer b{color:var(--gold-ink)}
+
+  /* ---------- checklist ---------- */
+  .stages{display:grid;gap:14px}
+  @media(min-width:920px){.stages{grid-template-columns:1fr 1fr;align-items:start}}
+  .stage{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .stage-head{
+    display:flex;align-items:center;gap:13px;padding:14px 17px;
+    border-bottom:1px solid var(--line-soft);
+    background:linear-gradient(180deg,rgba(176,138,74,.07),rgba(176,138,74,.02));
+  }
+  .stage-no{font-family:var(--serif);font-size:25px;line-height:1;color:var(--gold)}
+  .stage-head .t{display:flex;flex-direction:column;gap:2px}
+  .stage-head h3{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.015em}
+  .stage-head .sub{font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .stage-count{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--gold-ink);white-space:nowrap}
+  .stage ul{padding:4px 0}
+  .stage li{border-bottom:1px solid rgba(15,27,45,.045)}
+  .stage li:last-child{border-bottom:0}
+  .stage label{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:11px 17px;cursor:pointer;transition:background-color .15s}
+  .stage label:hover{background:rgba(176,138,74,.06)}
+  .stage label input{
+    appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin:2px 0 0;
+    border:1.5px solid rgba(15,27,45,.3);border-radius:50%;background:#fff;cursor:pointer;position:relative;
+    transition:background-color .15s,border-color .15s;
+  }
+  .stage label input:checked{background:var(--gold);border-color:var(--gold)}
+  .stage label input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+  .stage .txt{font-size:13.5px;line-height:1.5;font-weight:550}
+  .stage .item-d{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:3px;line-height:1.55}
+  .stage li.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(176,138,74,.65);text-decoration-thickness:1px}
+  .stage li.done .item-d{opacity:.7}
+
+  .cta-box{margin:4px 14px 16px;padding:14px;border:1px dashed rgba(176,138,74,.45);border-radius:5px;background:rgba(176,138,74,.06)}
+  .cta-box .q{font-size:12.5px;color:var(--gold-ink);font-weight:700;letter-spacing:-.01em}
+  .cta-box .btn{margin-top:9px;width:100%;padding:12px 16px;font-size:13.5px}
+  .cta-box .fine{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .cta-box .fine a{color:var(--gold-ink);text-underline-offset:2px}
+
+  /* ---------- boarding pass ---------- */
+  .pass-wrap{display:grid;gap:22px}
+  @media(min-width:900px){.pass-wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}}
+
+  .pass{
+    position:relative;display:grid;grid-template-columns:1fr;
+    background:
+      radial-gradient(700px 320px at 100% 0%,rgba(176,138,74,.24),transparent 62%),
+      linear-gradient(150deg,#16253F,#0F1B2D 58%);
+    color:var(--ivory);border-radius:12px;overflow:hidden;
+    box-shadow:0 40px 70px -50px rgba(15,27,45,.95),0 2px 0 rgba(15,27,45,.2);
+    border:1px solid rgba(15,27,45,.6);
+  }
+  @media(min-width:680px){.pass{grid-template-columns:minmax(0,1fr) 178px}}
+  .pass::before{
+    content:"";position:absolute;inset:9px;border:1px solid rgba(176,138,74,.32);border-radius:6px;pointer-events:none;
+  }
+  .pass-main{position:relative;padding:clamp(18px,3.2vw,26px) clamp(18px,3.4vw,28px) clamp(18px,3vw,24px)}
+  .pass-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px dashed rgba(246,241,231,.18)}
+  .pass-brand{font-size:10.5px;letter-spacing:.26em;font-weight:800;color:var(--gold-soft);text-transform:uppercase}
+  .pass-class{font-size:10px;letter-spacing:.16em;color:rgba(246,241,231,.55);font-weight:700}
+  .pass-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:15px}
+  .pass-grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+  .lab{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,231,.45);font-weight:700;margin-bottom:3px}
+  .pass-name{display:block;font-family:var(--serif);font-size:clamp(21px,3.6vw,28px);line-height:1.15;letter-spacing:-.02em;color:#FCF8EF;word-break:break-word}
+  .pass-val{display:block;font-size:13.5px;font-weight:600;color:#F1E9D8;line-height:1.3}
+  .route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:17px;padding-top:15px;border-top:1px dashed rgba(246,241,231,.18)}
+  .route .c{display:block;font-family:var(--serif);font-size:clamp(23px,4.4vw,32px);line-height:1;letter-spacing:-.01em;color:#FCF8EF}
+  .route .i{display:block;font-size:9.5px;letter-spacing:.18em;color:rgba(246,241,231,.45);font-weight:700;margin-top:4px}
+  .route-to{text-align:right}
+  .plane{display:grid;place-items:center;color:var(--gold-soft);width:32px;height:32px}
+  .plane svg{width:20px;height:20px}
+  .pass-stub{
+    position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;
+    padding:18px 16px;border-top:2px dashed rgba(246,241,231,.2);
+    background:rgba(255,255,255,.025);
+  }
+  @media(min-width:680px){.pass-stub{border-top:0;border-left:2px dashed rgba(246,241,231,.2)}}
+  .pass-pct{font-family:var(--serif);font-size:clamp(38px,7vw,46px);line-height:1;color:var(--gold-soft);letter-spacing:-.03em}
+  .pass-bar{width:100%;max-width:130px;height:6px;border-radius:99px;background:rgba(246,241,231,.16);overflow:hidden;margin-top:4px}
+  .pass-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:99px;transition:width .55s cubic-bezier(.2,.7,.2,1)}
+  .pass-tier{font-size:10.5px;color:rgba(246,241,231,.78);text-align:center;line-height:1.4;font-weight:600;margin-top:2px}
+  .pass-code{
+    font-family:monospace;font-size:15px;letter-spacing:-1px;color:rgba(246,241,231,.5);
+    margin-top:8px;line-height:1;white-space:nowrap;overflow:hidden;
+  }
+
+  .pass-side h3{font-size:15px;font-family:var(--sans);font-weight:700}
+  .pass-side p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .pass-side .btn{margin-top:14px;width:100%}
+  .pass-side .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}
+  .pass-side .mini span{padding:4px 9px;border:1px solid var(--line);border-radius:99px;background:var(--paper)}
+
+  /* ---------- footer ---------- */
+  .site-foot{margin-top:clamp(44px,7vw,76px);border-top:1px solid var(--line);background:rgba(237,228,211,.45);padding:30px 0 34px}
+  .foot-top{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+  .foot-brand{font-family:var(--serif);font-size:16px;color:var(--navy);display:flex;flex-direction:column;gap:3px}
+  .foot-brand span{font-family:var(--sans);font-size:9.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .foot-links a{text-decoration:none;border-bottom:1px solid transparent}
+  .foot-links a:hover{color:var(--navy);border-color:var(--gold)}
+  .foot-legal{padding-top:16px;font-size:11.5px;line-height:1.75;color:var(--muted);display:grid;gap:7px}
+
+  /* ---------- mobile bar ---------- */
+  .mbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:12px;
+    padding:9px 16px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(252,250,244,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);box-shadow:0 -10px 30px -24px rgba(15,27,45,.8);
+  }
+  .mbar .b{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+  .mbar .b b{font-family:var(--serif);font-size:19px;line-height:1;color:var(--navy)}
+  .mbar .b span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .track{height:5px;border-radius:99px;background:rgba(15,27,45,.09);overflow:hidden;margin-top:2px}
+  .mbar .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .5s}
+  .mbar a{flex:none;padding:10px 14px;font-size:12.5px}
+  @media(min-width:900px){.mbar{display:none}}
+  @media(max-width:899px){body{padding-bottom:64px}}
+
+  .toast{
+    position:fixed;left:50%;bottom:84px;transform:translate(-50%,14px);z-index:80;
+    background:var(--navy);color:var(--ivory);font-size:12.5px;font-weight:600;
+    padding:10px 16px;border-radius:4px;box-shadow:0 18px 40px -20px rgba(0,0,0,.9);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media(prefers-reduced-motion:reduce){
+    *{transition-duration:.001ms !important;animation-duration:.001ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="독일 음대 입시 보딩패스 — 맨 위로">
+      <span class="brand-ko">독일 음대 입시 보딩패스</span>
+      <span class="brand-meta">Prep Pass · 2027/28</span>
+    </a>
+    <nav class="head-nav" aria-label="주요 섹션">
+      <a href="#schools">목표 음대</a>
+      <a href="#repertoire">레퍼토리</a>
+      <a href="#checklist">체크리스트</a>
+      <a href="#pass">보딩패스 카드</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSeuZFc46PQpceTok027_PwhyXFf7Gkgf00dOL8IrZ11lgJIIQ/viewform" target="_blank" rel="noopener noreferrer">
+      원서 대행 신청
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO / DASHBOARD ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">로그인 없이 무료 · 폰에 자동 저장</p>
+      <h1 id="hero-title">내 독일 음대 입시,<br><em>보딩패스</em> 한 장으로.</h1>
+      <p class="lede">닉네임과 목표만 넣으면 D-Day와 준비율이 실시간으로 계산됩니다. 체크리스트를 하나씩 지울 때마다 게이지와 칭호가 올라가고, 마지막엔 인스타에 올릴 보딩패스 카드까지.</p>
+
+      <div class="dash" id="dash">
+        <div class="dash-day">
+          <span class="k">D-Day · 목표 입학일까지</span>
+          <div class="dday" id="ddayValue"><span class="pre">D-</span>000</div>
+          <span class="when" id="ddayWhen">2027년 10월 1일</span>
+          <span class="sem" id="semText">2027/28 겨울학기</span>
+        </div>
+        <div class="dash-prep">
+          <div class="prep-top">
+            <div class="pct" id="pctValue" aria-live="polite">0<small>%</small></div>
+            <span class="tier-chip" id="tierChip">🎹 연습실 새싹</span>
+          </div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="준비율" id="barRole"><i id="barFill"></i></div>
+          <div class="bar-meta">
+            <span>체크 <b id="doneCount">0</b> / <b id="totalCount">20</b> 항목</span>
+            <span id="pctHint">5%마다 한 칸</span>
+          </div>
+          <ul class="ladder" id="ladder"></ul>
+          <p class="next-hint" id="nextHint">체크를 시작하면 칭호가 올라가요.</p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label for="fName">닉네임</label>
+          <input id="fName" type="text" maxlength="18" placeholder="예: 해원" autocomplete="nickname" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="fInst">전공 악기</label>
+          <select id="fInst"></select>
+        </div>
+        <div class="field">
+          <label for="fCity">목표 도시</label>
+          <select id="fCity"></select>
+        </div>
+        <div class="field">
+          <label for="fDate">입학 예정일</label>
+          <input id="fDate" type="date" min="2026-01-01" max="2032-12-31">
+        </div>
+      </div>
+      <p class="save-note">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2.5h8.5L14 5v8.5H3z" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 2.5v3.5h5V2.5M5.5 13.5V9h5v4.5" stroke="currentColor" stroke-width="1.3"/></svg>
+        입력과 체크는 이 브라우저에만 저장됩니다. 개인정보는 서버로 보내지 않아요.
+        <button type="button" id="resetBtn" style="margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;font-size:11.5px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:0">처음부터 다시</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ SCHOOLS ============ -->
+  <section class="sec" id="schools" aria-labelledby="schools-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tt">
+          <p class="sec-num">Step 01 · Ziel</p>
+          <h2 id="schools-title">목표 음대 고르기</h2>
+          <p>지원할 학교를 최대 5곳까지. 지원 포털(<b>Muvac</b> / <b>자체 포털</b>)이 같이 표시돼서 원서 준비 방식이 한눈에 보입니다.</p>
+        </div>
+        <span class="count-pill">선택 <b id="schoolCount">0</b> / 5곳</span>
+      </div>
+      <div class="schools" id="schoolList"></div>
+    </div>
+  </section>
+
+  <!-- ============ REPERTOIRE ============ -->
+  <section class="sec" id="repertoire" aria-labelledby="rep-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tt">
+          <p class="sec-num">Step 02 · Repertoire</p>
+          <h2 id="rep-title">공통 레퍼토리 한눈에</h2>
+          <p>전공과 선택한 학교 수를 기준으로, 여러 학교를 한 번에 커버하는 <b>공통 축</b>을 정리했습니다.</p>
+        </div>
+      </div>
+
+      <div class="rep-grid">
+        <div>
+          <div class="rep-lead" id="repLead"></div>
+          <div class="rep-list" id="repList"></div>
+        </div>
+
+        <aside class="side">
+          <div class="side-card">
+            <h3>선택한 학교 · 지원 포털</h3>
+            <ul class="side-list" id="pickedSchools"></ul>
+            <div class="portal-split" id="portalSplit"></div>
+          </div>
+          <div class="side-card">
+            <h3>준비 순서 팁</h3>
+            <ul class="side-list" style="margin-top:10px">
+              <li><span class="nm">① 실기 먼저</span><span style="color:var(--muted)">영상·예선은 시간이 오래 걸려요</span></li>
+              <li><span class="nm">② 서류는 미리</span><span style="color:var(--muted)">공증·번역은 2~3주</span></li>
+              <li><span class="nm">③ 포털은 하나로</span><span style="color:var(--muted)">Muvac 프로필 재사용</span></li>
+            </ul>
+          </div>
+          <div class="disclaimer">
+            <b>정직하게 안내합니다.</b> 아래는 독일 음대에서 일반적으로 요구되는 <b>유형</b>을 정리한 가이드입니다. 학교·전공·학기마다 지정곡과 영상 규격이 다르므로, <b>최종 2027/28 세부 지정곡은 각 학교 공식 요강에서 반드시 확인</b>해야 합니다.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLIST ============ -->
+  <section class="sec" id="checklist" aria-labelledby="check-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tt">
+          <p class="sec-num">Step 03 · Checklist</p>
+          <h2 id="check-title">4단계 체크리스트</h2>
+          <p>20개 항목, 하나에 5%. 체크할 때마다 위 준비율과 칭호가 바로 바뀝니다.</p>
+        </div>
+        <span class="count-pill">완료 <b id="checkCount">0</b> / 20</span>
+      </div>
+      <div class="stages" id="stageList"></div>
+    </div>
+  </section>
+
+  <!-- ============ BOARDING PASS ============ -->
+  <section class="sec" id="pass" aria-labelledby="pass-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="tt">
+          <p class="sec-num">Step 04 · Share</p>
+          <h2 id="pass-title">인스타용 보딩패스 카드</h2>
+          <p>닉네임·전공·D-Day·준비율이 실시간으로 들어간 카드. PNG로 저장해서 스토리에 바로 올리세요.</p>
+        </div>
+      </div>
+
+      <div class="pass-wrap">
+        <article class="pass" id="passCard" aria-label="보딩패스 카드 미리보기">
+          <div class="pass-main">
+            <div class="pass-head">
+              <span class="pass-brand">Boarding Pass</span>
+              <span class="pass-class" id="cSem">WS 2027/28</span>
+            </div>
+            <div class="pass-grid">
+              <div>
+                <span class="lab">Passenger</span>
+                <span class="pass-name" id="cName">YOUR NAME</span>
+              </div>
+              <div>
+                <span class="lab">Instrument</span>
+                <span class="pass-val" id="cMajor">바이올린</span>
+              </div>
+            </div>
+            <div class="route">
+              <div>
+                <span class="lab">From</span>
+                <span class="c">SEOUL</span>
+                <span class="i">ICN</span>
+              </div>
+              <div class="plane" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M2 12l6-1 4-6 2 .5-2 5.5 6 .5 2 1.5-8 1-2 5-1.5-.5 1-4.5-5-.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="route-to">
+                <span class="lab">To</span>
+                <span class="c" id="cCity">BERLIN</span>
+                <span class="i" id="cCode">BER</span>
+              </div>
+            </div>
+            <div class="pass-grid pass-grid-3">
+              <div><span class="lab">Date</span><span class="pass-val" id="cDate">01 OCT 2027</span></div>
+              <div><span class="lab">D-Day</span><span class="pass-val" id="cDday">D-297</span></div>
+              <div><span class="lab">Gate</span><span class="pass-val" id="cGate">MUVAC</span></div>
+            </div>
+          </div>
+          <div class="pass-stub">
+            <span class="lab">Prep Rate</span>
+            <span class="pass-pct" id="cPct">0%</span>
+            <div class="pass-bar"><i id="cBar"></i></div>
+            <span class="pass-tier" id="cTier">🎹 연습실 새싹</span>
+            <div class="pass-code" aria-hidden="true">||| |||| || ||||| ||| |||</div>
+          </div>
+        </article>
+
+        <div class="pass-side">
+          <h3>스토리에 올리기 딱 좋은 1080×1920</h3>
+          <p>버튼 한 번이면 지금 화면 그대로 PNG로 저장됩니다. 인스타 스토리 규격이라 잘리지 않고, 이름·준비율은 네가 체크할 때마다 같이 갱신돼요.</p>
+          <button class="btn btn-gold" id="downloadBtn" type="button">
+            PNG 이미지로 저장
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="mini">
+            <span>📱 1080 × 1920</span>
+            <span>로그인 불필요</span>
+            <span>폰에 저장</span>
+          </div>
+          <p style="font-size:11.5px;margin-top:12px">저장한 이미지는 인스타 스토리 → 사진첩에서 바로 고르면 됩니다. 카드에는 입력한 닉네임 외의 개인정보가 들어가지 않아요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">독일 음대 입시 보딩패스<span>Berlin · Germany</span></div>
+      <nav class="foot-links" aria-label="바로가기">
+        <a href="https://leamusicapply-alt.github.io/">원서 대행 소개</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeuZFc46PQpceTok027_PwhyXFf7Gkgf00dOL8IrZ11lgJIIQ/viewform" target="_blank" rel="noopener noreferrer">신청 폼</a>
+        <a href="mailto:leamusic.apply@gmail.com">leamusic.apply@gmail.com</a>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>이 페이지는 독일 음대 입시 준비를 돕는 무료 도구입니다. 표시되는 D-Day·준비율은 입력값과 체크 상태로 계산된 참고 지표이며, 합격 가능성이나 학교 심사 결과와는 무관합니다. 레퍼토리·포털·원서비 정보는 일반적인 경향을 정리한 것으로 학기마다 달라질 수 있으니, 지원 전 각 학교 공식 요강을 확인하세요.</p>
+      <p>입력한 내용은 브라우저 저장소(localStorage)에만 남고 서버로 전송되지 않습니다. 브라우저 기록을 지우면 함께 사라집니다. © 2027 음대 원서 대행</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" aria-hidden="true">
+  <div class="b">
+    <b><span id="mPct">0</span>%</b>
+    <span id="mTier">🎹 연습실 새싹</span>
+    <div class="track"><i id="mBar"></i></div>
+  </div>
+  <a class="btn btn-primary btn-sm" href="#pass">카드 보기</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="cardCanvas" width="1080" height="1920" hidden></canvas>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORE = 'preppass.v1';
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeuZFc46PQpceTok027_PwhyXFf7Gkgf00dOL8IrZ11lgJIIQ/viewform';
+  var HOME_URL = 'https://leamusicapply-alt.github.io/';
+
+  var INSTRUMENTS = [
+    {id:'violin',  label:'바이올린',   group:'strings', short:'Violin'},
+    {id:'viola',   label:'비올라',     group:'strings', short:'Viola'},
+    {id:'cello',   label:'첼로',       group:'strings', short:'Cello'},
+    {id:'bass',    label:'더블베이스', group:'strings', short:'Double Bass'},
+    {id:'piano',   label:'피아노',     group:'piano',   short:'Piano'},
+    {id:'voice',   label:'성악',       group:'voice',   short:'Voice'},
+    {id:'flute',   label:'플루트',     group:'woodwind',short:'Flute'},
+    {id:'oboe',    label:'오보에',     group:'woodwind',short:'Oboe'},
+    {id:'clarinet',label:'클라리넷',   group:'woodwind',short:'Clarinet'},
+    {id:'bassoon', label:'바순',       group:'woodwind',short:'Bassoon'},
+    {id:'horn',    label:'호른',       group:'brass',   short:'Horn'},
+    {id:'trumpet', label:'트럼펫',     group:'brass',   short:'Trumpet'},
+    {id:'trombone',label:'트롬본',     group:'brass',   short:'Trombone'},
+    {id:'tuba',    label:'튜바',       group:'brass',   short:'Tuba'},
+    {id:'percussion',label:'타악기',   group:'percussion', short:'Percussion'}
+  ];
+
+  var CITIES = [
+    {id:'berlin',   label:'베를린',       en:'BERLIN',   code:'BER'},
+    {id:'muenchen', label:'뮌헨',         en:'MUNICH',   code:'MUC'},
+    {id:'koeln',    label:'쾰른',         en:'COLOGNE',  code:'CGN'},
+    {id:'hamburg',  label:'함부르크',     en:'HAMBURG',  code:'HAM'},
+    {id:'hannover', label:'하노버',       en:'HANOVER',  code:'HAJ'},
+    {id:'frankfurt',label:'프랑크푸르트', en:'FRANKFURT',code:'FRA'},
+    {id:'leipzig',  label:'라이프치히',   en:'LEIPZIG',  code:'LEJ'},
+    {id:'stuttgart',label:'슈투트가르트', en:'STUTTGART',code:'STR'},
+    {id:'detmold',  label:'데트몰트',     en:'DETMOLD',  code:'DUS'},
+    {id:'weimar',   label:'바이마르',     en:'WEIMAR',   code:'ERF'},
+    {id:'freiburg', label:'프라이부르크', en:'FREIBURG', code:'BSL'},
+    {id:'rostock',  label:'로스토크',     en:'ROSTOCK',  code:'RLG'},
+    {id:'other',    label:'그 외 도시',   en:'GERMANY',  code:'DEU'}
+  ];
+
+  var SCHOOLS = [
+    {id:'eisler',   ko:'베를린 한스 아이슬러', de:'HfM Hanns Eisler Berlin', city:'berlin',   portal:'muvac', url:'https://www.hfm-berlin.de/'},
+    {id:'udk',      ko:'베를린 예술대 (UdK)',  de:'Universität der Künste Berlin', city:'berlin', portal:'own', url:'https://www.udk-berlin.de/'},
+    {id:'muenchen', ko:'뮌헨 음대 (HMTM)',     de:'Hochschule für Musik und Theater München', city:'muenchen', portal:'own', url:'https://www.musikhochschule-muenchen.de/'},
+    {id:'koeln',    ko:'쾰른 음대 (HfMT)',     de:'Hochschule für Musik und Tanz Köln', city:'koeln', portal:'muvac', url:'https://www.hfmt-koeln.de/'},
+    {id:'hamburg',  ko:'함부르크 음대 (HfMT)', de:'Hochschule für Musik und Theater Hamburg', city:'hamburg', portal:'own', url:'https://www.hfmt-hamburg.de/'},
+    {id:'hannover', ko:'하노버 음대 (HMTM)',   de:'Hochschule für Musik, Theater und Medien Hannover', city:'hannover', portal:'muvac', url:'https://www.hmtm-hannover.de/'},
+    {id:'frankfurt',ko:'프랑크푸르트 음대',    de:'HfM für Musik und Darstellende Kunst Frankfurt', city:'frankfurt', portal:'own', url:'https://www.hfmdk-frankfurt.de/'},
+    {id:'leipzig',  ko:'라이프치히 음대',      de:'HMT »Felix Mendelssohn Bartholdy« Leipzig', city:'leipzig', portal:'own', url:'https://www.hmt-leipzig.de/'},
+    {id:'stuttgart',ko:'슈투트가르트 음대',    de:'HMDK Stuttgart', city:'stuttgart', portal:'own', url:'https://www.mh-stuttgart.de/'},
+    {id:'detmold',  ko:'데트몰트 음대',        de:'Hochschule für Musik Detmold', city:'detmold', portal:'muvac', url:'https://www.hfm-detmold.de/'},
+    {id:'weimar',   ko:'바이마르 음대',        de:'HfM Franz Liszt Weimar', city:'weimar', portal:'own', url:'https://www.hfm-weimar.de/'},
+    {id:'freiburg', ko:'프라이부르크 음대',    de:'Hochschule für Musik Freiburg', city:'freiburg', portal:'own', url:'https://www.mh-freiburg.de/'}
+  ];
+
+  var PLAY_ITEMS = {
+    strings: [
+      {t:'바흐 무반주 1곡 완성', d:'소나타·파르티타(바이올린), 무반주 모음곡(첼로·비올라). 보통 1악장 + 다른 악장 1개.'},
+      {t:'고전 협주곡 1악장 완성', d:'모차르트 협주곡 3·4·5번, 첼로는 하이든 D장조 등. 카덴차까지 준비.'},
+      {t:'낭만 대곡 또는 카프리스 1곡', d:'멘델스존·브루흐·차이콥스키 협주곡, 또는 카프리스·에튀드 1곡.'},
+      {t:'예선 영상 무편집 녹화', d:'카메라 1대 고정, 편집·자막·컷 없이. 소리 품질이 가장 중요해요.'},
+      {t:'유튜브 ‘일부 공개’ 업로드 + 링크 정리', d:'비공개(Private)가 아니라 ‘일부 공개(Unlisted)’여야 링크로 심사됩니다.'}
+    ],
+    piano: [
+      {t:'바흐 평균율 1곡 완성', d:'프렐류드 & 푸가 한 쌍, 또는 토카타·파르티타 1곡.'},
+      {t:'고전 소나타 1악장 완성', d:'베토벤 소나타 중심으로 빠른 악장 + 느린 악장 1개.'},
+      {t:'낭만 대곡 완성', d:'쇼팽 발라드·스케르초, 슈만·브람스 대곡 중 1곡.'},
+      {t:'에튀드 1곡 + 예선 영상 촬영', d:'쇼팽 Op.10/25, 리스트 등. 무편집 1대 촬영.'},
+      {t:'유튜브 ‘일부 공개’ 업로드 + 링크 정리', d:'비공개가 아니라 ‘일부 공개’여야 링크로 심사됩니다.'}
+    ],
+    voice: [
+      {t:'독일 가곡 2~3곡 암보', d:'슈베르트·슈만·브람스·볼프에서 시대를 나눠 2~3곡.'},
+      {t:'오페라 아리아 2곡', d:'서로 다른 언어·시대의 아리아 2곡. 역할에 맞는 톤으로.'},
+      {t:'바로크·오라토리오 아리아 1곡', d:'바흐·헨델 아리아. 독일어 딕션과 레치타티보까지.'},
+      {t:'예선 영상 무편집 녹화', d:'피아노 반주와 함께, 전신이 보이게 1대 촬영.'},
+      {t:'유튜브 ‘일부 공개’ 업로드 + 링크 정리', d:'비공개가 아니라 ‘일부 공개’여야 링크로 심사됩니다.'}
+    ],
+    woodwind: [
+      {t:'고전 협주곡 1악장 완성', d:'모차르트 협주곡(플루트·오보에·클라리넷·바순) 또는 하이든.'},
+      {t:'낭만·현대 협주곡 1악장 완성', d:'베버·닐센·프랑세 등 학교가 지정하는 곡.'},
+      {t:'에튀드·무반주 1곡 완성', d:'카르크엘레르트, 뵘 등 전공별 표준 에튀드.'},
+      {t:'예선 영상 무편집 녹화', d:'카메라 1대 고정, 편집·자막 없이. 무반주/피아노 반주 규정 확인.'},
+      {t:'유튜브 ‘일부 공개’ 업로드 + 링크 정리', d:'비공개가 아니라 ‘일부 공개’여야 링크로 심사됩니다.'}
+    ],
+    brass: [
+      {t:'고전 협주곡 1악장 완성', d:'하이든 트럼펫, 모차르트 호른 협주곡 등.'},
+      {t:'낭만 협주곡 1악장 완성', d:'R. 슈트라우스 호른, 림스키코르사코프 트롬본 등.'},
+      {t:'에튀드 1곡 + 오케스트라 발췌', d:'아르방·코프라쉬 에튀드, 말러·바그너 발췌.'},
+      {t:'예선 영상 무편집 녹화', d:'카메라 1대 고정, 편집·자막 없이. 반주 규정 확인.'},
+      {t:'유튜브 ‘일부 공개’ 업로드 + 링크 정리', d:'비공개가 아니라 ‘일부 공개’여야 링크로 심사됩니다.'}
+    ],
+    percussion: [
+      {t:'스네어 에튀드 1곡', d:'들레클뤼즈 등 표준 교재에서 1곡.'},
+      {t:'마림바 솔로 1곡', d:'2·4 말렛 솔로, 학교별 지정곡 확인.'},
+      {t:'팀파니 에튀드·발췌', d:'팀파니 솔로 또는 오케스트라 발췌 2~3개.'},
+      {t:'예선 영상 무편집 녹화', d:'악기별로 나눠 촬영, 편집 없이 1대.'},
+      {t:'유튜브 ‘일부 공개’ 업로드 + 링크 정리', d:'비공개가 아니라 ‘일부 공개’여야 링크로 심사됩니다.'}
+    ]
+  };
+
+  var REPERTOIRE = {
+    strings: {
+      intro:'현악(바이올린·비올라·첼로·더블베이스)은 독일 음대에서 대개 <b>바흐 무반주 + 고전 협주곡 + 낭만 대곡</b>을 축으로 봅니다. 아래 4개 축을 준비하면 대부분의 학교를 커버할 수 있어요.',
+      items:[
+        {tag:'공통', title:'바흐 무반주', pieces:'바흐 무반주 소나타·파르티타 (바이올린) / 무반주 모음곡 (첼로·비올라 편곡)', note:'음악성과 기본기를 보는 첫 관문. 보통 1악장 + 다른 악장 1개를 요구합니다.'},
+        {tag:'공통', title:'고전 협주곡 1악장', pieces:'모차르트 협주곡 3·4·5번 (바이올린) / 하이든 D·C장조 (첼로) / 슈타미츠 (비올라)', note:'카덴차 포함이 일반적. 학교에 따라 1악장 + 카덴차만 지정하기도 합니다.'},
+        {tag:'대부분', title:'낭만 대곡 · 협주곡', pieces:'멘델스존·브루흐·차이콥스키·시벨리우스 (바이올린) / 슈만·엘가·블로흐 (첼로)', note:'1악장 또는 지정 악장. 곡이 겹치면 여러 학교에 같은 곡으로 지원할 수 있어요.'},
+        {tag:'대부분', title:'카프리스 · 에튀드', pieces:'로데 24 카프리스, 돈트, 파가니니 (바이올린) / 포퍼 (첼로) / 캄파뇰리 (비올라)', note:'기교 확인용. 짧게 1곡만 요구하는 학교가 많습니다.'},
+        {tag:'선택', title:'현대곡 (20세기 이후)', pieces:'바르토크·힌데미트·이자이 등 무반주 또는 소나타 1악장', note:'일부 학교만 요구하지만, 있으면 지원 폭이 넓어집니다.'}
+      ]
+    },
+    piano: {
+      intro:'피아노는 독일 음대에서 <b>바흐 + 고전 소나타 + 낭만 대곡 + 에튀드</b>가 기본 축입니다. 학교에 따라 현대곡이 추가됩니다.',
+      items:[
+        {tag:'공통', title:'바흐', pieces:'평균율 1·2권 프렐류드 & 푸가, 토카타, 파르티타', note:'보통 프렐류드와 푸가를 한 쌍으로 요구합니다.'},
+        {tag:'공통', title:'고전 소나타', pieces:'베토벤 소나타 전 악장 (빠른 악장 + 느린 악장), 하이든·모차르트', note:'한 곡을 전 악장 요구하는 학교가 많아 시간 배분이 중요합니다.'},
+        {tag:'대부분', title:'낭만 대곡', pieces:'쇼팽 발라드·스케르초, 슈만 다비드 동맹춤곡·환상곡, 브람스', note:'10분 내외 대곡 1곡이 일반적입니다.'},
+        {tag:'대부분', title:'에튀드', pieces:'쇼팽 Op.10/25, 리스트 초절기교, 라흐마니노프', note:'기교 확인용으로 1~2곡.'},
+        {tag:'선택', title:'현대곡', pieces:'드뷔시·라벨·바르토크·메시앙 등 20세기 이후 1곡', note:'일부 학교는 현대곡을 필수로 지정합니다.'}
+      ]
+    },
+    voice: {
+      intro:'성악은 <b>독일 가곡 + 오페라 아리아 + 바로크 아리아</b>의 삼각형이 기본입니다. 독일어 딕션과 암보가 거의 모든 학교에서 중요하게 평가됩니다.',
+      items:[
+        {tag:'공통', title:'독일 가곡', pieces:'슈베르트·슈만·브람스·볼프에서 2~3곡', note:'시대와 분위기를 나눠 준비하면 학교별 요구에 맞추기 쉬워요.'},
+        {tag:'공통', title:'오페라 아리아', pieces:'서로 다른 언어·시대의 아리아 2곡', note:'대개 이탈리아어 1곡 + 독일어 1곡 조합을 봅니다.'},
+        {tag:'대부분', title:'바로크 · 오라토리오 아리아', pieces:'바흐·헨델 아리아 (레치타티보 포함 가능)', note:'독일어 딕션과 바로크 스타일을 확인합니다.'},
+        {tag:'대부분', title:'현대곡 · 20세기 가곡', pieces:'R. 슈트라우스, 볼프, 현대 작곡가 1곡', note:'일부 학교만 필수. 지원 학교 요강을 확인하세요.'},
+        {tag:'공통', title:'암보 · 딕션', pieces:'모든 지정곡 암보, 독일어·이탈리아어 딕션', note:'악보 사용은 대부분 불가. 가사 뜻까지 준비하세요.'}
+      ]
+    },
+    woodwind: {
+      intro:'목관은 <b>고전 협주곡 + 낭만·현대 협주곡 + 에튀드</b>가 기본이고, 학교에 따라 오케스트라 발췌가 추가됩니다.',
+      items:[
+        {tag:'공통', title:'고전 협주곡 1악장', pieces:'모차르트 협주곡 (플루트·오보에·클라리넷·바순), 하이든', note:'카덴차 포함이 일반적입니다.'},
+        {tag:'대부분', title:'낭만 · 현대 협주곡', pieces:'베버·닐센·프랑세·이베르 등', note:'학교별 지정곡이 갈리는 지점이라 요강 확인이 필수예요.'},
+        {tag:'대부분', title:'에튀드 · 무반주', pieces:'카르크엘레르트, 뵘, 밀드레드 등 전공별 표준', note:'기교와 톤을 보는 항목.'},
+        {tag:'일부', title:'오케스트라 발췌', pieces:'말러·베토벤·스트라빈스키 등 지정 발췌', note:'일부 학교는 발췌 리스트를 미리 공지합니다.'},
+        {tag:'선택', title:'현대곡', pieces:'20세기 이후 무반주 또는 소나타 1악장', note:'지원 폭을 넓혀주는 선택 카드.'}
+      ]
+    },
+    brass: {
+      intro:'금관은 <b>고전 협주곡 + 낭만 협주곡 + 에튀드·오케스트라 발췌</b>가 기본 축입니다. 발췌 비중이 큰 전공이라 미리 리스트를 확인하세요.',
+      items:[
+        {tag:'공통', title:'고전 협주곡 1악장', pieces:'하이든 트럼펫, 모차르트 호른 협주곡', note:'카덴차 포함이 일반적입니다.'},
+        {tag:'대부분', title:'낭만 협주곡', pieces:'R. 슈트라우스 호른, 림스키코르사코프 트롬본, 그륀더', note:'1악장 또는 지정 악장.'},
+        {tag:'대부분', title:'에튀드', pieces:'아르방, 코프라쉬, 보르도니 등', note:'기교와 정확성을 확인합니다.'},
+        {tag:'일부', title:'오케스트라 발췌', pieces:'말러·바그너·R. 슈트라우스 주요 발췌', note:'오케스트라 전공은 발췌 비중이 큽니다.'},
+        {tag:'선택', title:'현대곡', pieces:'20세기 이후 무반주 또는 소나타 1악장', note:'일부 학교만 요구.'}
+      ]
+    },
+    percussion: {
+      intro:'타악기는 <b>스네어 + 마림바 + 팀파니</b> 세 축이 기본이고, 멀티퍼커션·드럼셋이 추가되는 학교도 있습니다.',
+      items:[
+        {tag:'공통', title:'스네어 드럼', pieces:'들레클뤼즈 에튀드 등 표준 교재 1~2곡', note:'루디먼트 정확도와 다이내믹을 봅니다.'},
+        {tag:'공통', title:'마림바 · 비브라폰', pieces:'2·4 말렛 솔로 1곡', note:'학교별 지정곡이 있는 경우가 많아요.'},
+        {tag:'대부분', title:'팀파니', pieces:'에튀드 + 오케스트라 발췌', note:'튜닝과 롤이 핵심.'},
+        {tag:'일부', title:'멀티퍼커션', pieces:'멀티 셋업 솔로 1곡', note:'현대곡 지정인 경우가 많습니다.'},
+        {tag:'선택', title:'드럼셋 · 재즈', pieces:'재즈 전공 지원 시 필수', note:'클래식 전공은 보통 요구하지 않습니다.'}
+      ]
+    }
+  };
+
+  var CHECKLIST = [
+    {id:'A', no:'01', title:'기본 · 어학', sub:'서류의 뼈대', items:[
+      {id:'a1', t:'여권 유효기간 6개월 이상 확인', d:'입학 후 체류까지 생각하면 2028년 이후까지 유효해야 안전해요.'},
+      {id:'a2', t:'독일어 증명서 확보 (A2 · B1 · B2)', d:'Goethe-Zertifikat, testDaF, telc 중 학교가 인정하는 시험으로.'},
+      {id:'a3', t:'독일식 이력서(Lebenslauf) 작성', d:'표 형식, 유학·연주 경력 위주로 한 장.'},
+      {id:'a4', t:'동기서(Motivationsschreiben) 초안', d:'왜 이 학교·이 교수인지 구체적으로. 학교별로 다듬어요.'},
+      {id:'a5', t:'졸업·성적 증명서 공증·번역', d:'한국 서류는 아포스티유 + 독일어 번역이 필요한 경우가 많아요.'}
+    ]},
+    {id:'B', no:'02', title:'실기 · 영상', sub:'예선 통과가 먼저', items:[]},
+    {id:'C', no:'03', title:'원서 접수', sub:'포털 · 서류 · 결제', items:[
+      {id:'c1', t:'지원 포털 계정 생성 (Muvac / 자체)', d:'Muvac이면 프로필 하나로 여러 학교에 지원할 수 있어요.'},
+      {id:'c2', t:'학교별 요강·마감일 확인 → 캘린더 등록', d:'학기마다 바뀝니다. 마감은 보통 2월~4월.'},
+      {id:'c3', t:'서류 PDF 변환·용량 규격 맞추기', d:'학교마다 파일 수·용량 제한이 달라요.'},
+      {id:'c4', t:'원서비 결제 (학교당 €30~€75)', d:'카드 결제만 받는 포털이 많습니다.'},
+      {id:'c5', t:'제출 완료 + 접수 확인 메일 보관', d:'확인 메일이 곧 접수 증빙이에요.'}
+    ]},
+    {id:'D', no:'04', title:'출국 · 정착', sub:'합격 후 3개월', items:[
+      {id:'d1', t:'슈페어콘토(Sperrkonto) 개설', d:'비자 서류에 필요한 유학생 전용 계좌. 은행별 수수료 비교.'},
+      {id:'d2', t:'독일 건강보험 가입 (TK · AOK 등)', d:'입학 등록 때 보험 증명이 필요합니다.'},
+      {id:'d3', t:'비자 · 거주허가 서류 준비', d:'예약이 밀리니 합격 직후 바로 잡으세요.'},
+      {id:'d4', t:'안멜둥(주소 등록) 서류 준비', d:'입학 후 2주 안에 구청에 신고.'},
+      {id:'d5', t:'항공권 · 초기 숙소 예약', d:'9월 학기 시작 전 숙소 경쟁이 심해요.'}
+    ]}
+  ];
+
+  var TIERS = [
+    {min:0,  icon:'🎹', name:'연습실 새싹'},
+    {min:20, icon:'📄', name:'서류 준비생'},
+    {min:40, icon:'🎼', name:'오디션 도전자'},
+    {min:60, icon:'✈️', name:'출국 임박'},
+    {min:90, icon:'🎓', name:'독일 음대생'}
+  ];
+
+  var TOTAL = CHECKLIST.reduce(function(n,s){return n + (s.items.length || 5);},0);
+
+  var state = {
+    name:'',
+    inst:'violin',
+    city:'berlin',
+    date:'2027-10-01',
+    schools:[],
+    checks:{}
+  };
+
+  var $ = function(sel){ return document.querySelector(sel); };
+  function inst(id){ for(var i=0;i<INSTRUMENTS.length;i++){ if(INSTRUMENTS[i].id===id) return INSTRUMENTS[i]; } return INSTRUMENTS[0]; }
+  function city(id){ for(var i=0;i<CITIES.length;i++){ if(CITIES[i].id===id) return CITIES[i]; } return CITIES[0]; }
+  function school(id){ for(var i=0;i<SCHOOLS.length;i++){ if(SCHOOLS[i].id===id) return SCHOOLS[i]; } return null; }
+
+  /* ---------- storage ---------- */
+  function save(){
+    try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){}
+  }
+  function load(){
+    var raw = null;
+    try{ raw = localStorage.getItem(STORE); }catch(e){}
+    if(!raw) return;
+    var s;
+    try{ s = JSON.parse(raw); }catch(e){ return; }
+    if(!s || typeof s !== 'object') return;
+    if(typeof s.name === 'string') state.name = s.name.slice(0,18);
+    if(s.inst && inst(s.inst).id === s.inst) state.inst = s.inst;
+    if(s.city && city(s.city).id === s.city) state.city = s.city;
+    if(typeof s.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.date)) state.date = s.date;
+    if(Array.isArray(s.schools)){
+      var seen = {};
+      state.schools = s.schools.filter(function(id){
+        if(!school(id) || seen[id]) return false;
+        seen[id] = true; return true;
+      }).slice(0,5);
+    }
+    if(s.checks && typeof s.checks === 'object'){
+      ALL_ITEM_IDS.forEach(function(id){ if(s.checks[id] === true) state.checks[id] = true; });
+    }
+  }
+
+  var ALL_ITEM_IDS = (function(){
+    var out = [];
+    CHECKLIST.forEach(function(st){
+      if(st.id === 'B'){ for(var i=1;i<=5;i++) out.push('b'+i); }
+      else st.items.forEach(function(it){ out.push(it.id); });
+    });
+    return out;
+  })();
+
+  /* ---------- progress ---------- */
+  function doneCount(){
+    return ALL_ITEM_IDS.filter(function(id){ return state.checks[id] === true; }).length;
+  }
+  function pct(){
+    return Math.round(doneCount() / ALL_ITEM_IDS.length * 100);
+  }
+  function tierFor(p){
+    var t = TIERS[0];
+    for(var i=0;i<TIERS.length;i++){ if(p >= TIERS[i].min) t = TIERS[i]; }
+    return t;
+  }
+  function tierHTML(t){ return '<span aria-hidden="true">'+t.icon+'</span> '+t.name; }
+
+  function daysLeft(){
+    if(!state.date) return null;
+    var parts = state.date.split('-');
+    var target = new Date(+parts[0], +parts[1]-1, +parts[2]);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((target - today) / 86400000);
+  }
+  function ddayText(){
+    var d = daysLeft();
+    if(d === null) return {pre:'', num:'—', full:'날짜 미정'};
+    if(d > 0)  return {pre:'D-', num:String(d), full:'D-'+d};
+    if(d === 0) return {pre:'', num:'DAY', full:'D-DAY'};
+    return {pre:'D+', num:String(-d), full:'D+'+(-d)};
+  }
+  function dateKR(){
+    if(!state.date) return '목표 입학일을 입력해 주세요';
+    var p = state.date.split('-');
+    return (+p[0]) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일';
+  }
+  var MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  function dateEN(){
+    if(!state.date) return '—';
+    var p = state.date.split('-');
+    return p[2] + ' ' + MONTHS[(+p[1])-1] + ' ' + p[0];
+  }
+  function semText(){
+    if(!state.date) return 'WS';
+    var m = +state.date.split('-')[1];
+    var y = +state.date.split('-')[0];
+    return (m >= 9 ? 'WS ' + y + '/' + String(y+1).slice(2) : 'SS ' + y);
+  }
+  function semKR(){
+    if(!state.date) return '학기 미정';
+    var m = +state.date.split('-')[1];
+    var y = +state.date.split('-')[0];
+    return (m >= 9 ? y + '/' + String(y+1).slice(2) + ' 겨울학기' : y + ' 여름학기');
+  }
+
+  /* ---------- render dashboard ---------- */
+  function renderDash(){
+    var d = ddayText();
+    $('#ddayValue').innerHTML = (d.pre ? '<span class="pre">'+d.pre+'</span>' : '') + d.num;
+    $('#ddayWhen').innerHTML = '<b>'+dateKR()+'</b> 까지';
+    $('#semText').textContent = semKR();
+
+    var p = pct();
+    var t = tierFor(p);
+    $('#pctValue').innerHTML = p + '<small>%</small>';
+    $('#tierChip').innerHTML = (t.icon ? '<span aria-hidden="true">'+t.icon+'</span> ' : '') + t.name;
+    $('#barFill').style.width = p + '%';
+    $('#barRole').setAttribute('aria-valuenow', String(p));
+    $('#doneCount').textContent = String(doneCount());
+    $('#totalCount').textContent = String(ALL_ITEM_IDS.length);
+    $('#checkCount').textContent = String(doneCount());
+
+    var next = null;
+    for(var i=0;i<TIERS.length;i++){ if(TIERS[i].min > p){ next = TIERS[i]; break; } }
+    var hint = $('#nextHint');
+    if(next){
+      var need = Math.ceil((next.min - p) / 100 * ALL_ITEM_IDS.length);
+      hint.innerHTML = '다음 칭호 <b>'+next.icon+' '+next.name+'</b>까지 ' + (need>0?need:1) + '개 남았어요.';
+    } else {
+      hint.innerHTML = '최고 단계예요. 이제 오디션만 남았습니다 🎓';
+    }
+
+    var ladder = $('#ladder');
+    ladder.innerHTML = TIERS.map(function(tt){
+      var cls = p >= tt.min ? (t.name === tt.name ? 'on' : 'done') : '';
+      return '<li class="'+cls+'"><b>'+tt.icon+'</b> '+tt.name+' <span style="opacity:.65">'+tt.min+'%</span></li>';
+    }).join('');
+
+    $('#mPct').textContent = String(p);
+    $('#mTier').innerHTML = t.icon + ' ' + t.name;
+    $('#mBar').style.width = p + '%';
+  }
+
+  /* ---------- schools ---------- */
+  function buildSchools(){
+    var box = $('#schoolList');
+    box.innerHTML = SCHOOLS.map(function(s){
+      var c = city(s.city);
+      return ''+
+      '<label class="school" data-id="'+s.id+'">'+
+        '<input type="checkbox" value="'+s.id+'" aria-label="'+s.ko+' 선택">'+
+        '<span>'+
+          '<span class="school-name">'+s.ko+'</span>'+
+          '<span class="school-de">'+s.de+'</span>'+
+          '<span class="school-foot">'+
+            '<span class="badge '+s.portal+'">'+(s.portal==='muvac'?'Muvac':'자체 포털')+'</span>'+
+            '<span class="school-city">'+c.label+'</span>'+
+          '</span>'+
+        '</span>'+
+      '</label>';
+    }).join('');
+
+    box.addEventListener('change', function(e){
+      var cb = e.target;
+      if(!cb || cb.type !== 'checkbox') return;
+      var id = cb.value;
+      if(cb.checked){
+        if(state.schools.length >= 5){
+          cb.checked = false;
+          toast('음대는 최대 5곳까지 고를 수 있어요.');
+          return;
+        }
+        if(state.schools.indexOf(id) === -1) state.schools.push(id);
+      } else {
+        state.schools = state.schools.filter(function(x){ return x !== id; });
+      }
+      syncSchools();
+      renderRep();
+      renderCard();
+      save();
+    });
+  }
+
+  function syncSchools(){
+    var full = state.schools.length >= 5;
+    [].forEach.call(document.querySelectorAll('.school'), function(el){
+      var id = el.getAttribute('data-id');
+      var cb = el.querySelector('input');
+      var on = state.schools.indexOf(id) !== -1;
+      cb.checked = on;
+      el.classList.toggle('full', full && !on);
+    });
+    $('#schoolCount').textContent = String(state.schools.length);
+  }
+
+  /* ---------- repertoire ---------- */
+  function renderRep(){
+    var g = inst(state.inst).group;
+    var rep = REPERTOIRE[g] || REPERTOIRE.strings;
+    var n = state.schools.length;
+
+    $('#repLead').innerHTML = '<span>'+inst(state.inst).label+' 전공 · '+
+      (n ? '<b>'+n+'곳</b> 지원 예정' : '<b>아직 학교 미선택</b>')+
+      '</span><span style="color:var(--muted)">' + (n ? '아래 축을 준비하면 대부분 커버됩니다' : '학교를 고르면 지원 포털까지 정리해 드려요') + '</span>';
+
+    $('#repList').innerHTML = rep.items.map(function(it, i){
+      return '<article class="rep-item">'+
+        '<span class="rep-n">'+(i+1)+'</span>'+
+        '<div>'+
+          '<h3>'+it.title+' <span class="rep-tag">'+it.tag+'</span></h3>'+
+          '<p class="pieces">'+it.pieces+'</p>'+
+          '<p class="note">'+it.note+'</p>'+
+        '</div>'+
+      '</article>';
+    }).join('');
+
+    var picked = $('#pickedSchools');
+    if(!n){
+      picked.innerHTML = '<li class="side-empty" style="padding:0">아직 고른 학교가 없어요. 위에서 최대 5곳까지 선택해 보세요.</li>';
+      $('#portalSplit').innerHTML = '';
+    } else {
+      picked.innerHTML = state.schools.map(function(id){
+        var s = school(id); if(!s) return '';
+        return '<li><span class="nm">'+s.ko+'</span><span class="badge '+s.portal+'">'+(s.portal==='muvac'?'Muvac':'자체')+'</span></li>';
+      }).join('');
+      var muv = state.schools.filter(function(id){ var s=school(id); return s && s.portal==='muvac'; }).length;
+      var own = n - muv;
+      $('#portalSplit').innerHTML =
+        (muv ? '<span>Muvac '+muv+'곳</span>' : '') +
+        (own ? '<span>자체 포털 '+own+'곳</span>' : '') +
+        (muv > 1 ? '<span style="background:rgba(176,138,74,.14);color:var(--gold-ink)">프로필 1개로 '+muv+'곳 지원</span>' : '');
+    }
+  }
+
+  /* ---------- checklist ---------- */
+  function buildChecklist(){
+    var box = $('#stageList');
+    box.innerHTML = CHECKLIST.map(function(st){
+      var items = st.id === 'B' ? PLAY_ITEMS[inst(state.inst).group] : st.items;
+      var lis = items.map(function(it, i){
+        var id = st.id === 'B' ? ('b'+(i+1)) : it.id;
+        return '<li data-item="'+id+'">'+
+          '<label>'+
+            '<input type="checkbox" value="'+id+'" aria-label="'+it.t+'">'+
+            '<span><span class="txt">'+it.t+'</span><span class="item-d">'+it.d+'</span></span>'+
+          '</label>'+
+        '</li>';
+      }).join('');
+
+      var cta = st.id === 'C' ? ''+
+        '<div class="cta-box">'+
+          '<p class="q">혼자 쓰기 막막하면?</p>'+
+          '<a class="btn btn-gold" href="'+FORM_URL+'" target="_blank" rel="noopener noreferrer">12월 특가 첫 학교 €15 대행 맡기기 →</a>'+
+          '<p class="fine">12월 31일 신청분까지 · 추가 학교 €25부터 · <a href="'+HOME_URL+'" target="_blank" rel="noopener noreferrer">소개 페이지</a></p>'+
+        '</div>' : '';
+
+      return '<section class="stage" data-stage="'+st.id+'">'+
+        '<div class="stage-head">'+
+          '<span class="stage-no">'+st.no+'</span>'+
+          '<span class="t"><h3>'+st.title+'</h3><span class="sub">'+st.sub+'</span></span>'+
+          '<span class="stage-count" data-count="'+st.id+'">0/5</span>'+
+        '</div>'+
+        '<ul>'+lis+'</ul>'+
+        cta+
+      '</section>';
+    }).join('');
+
+    box.addEventListener('change', function(e){
+      var cb = e.target;
+      if(!cb || cb.type !== 'checkbox') return;
+      if(cb.checked) state.checks[cb.value] = true;
+      else delete state.checks[cb.value];
+      syncChecks();
+      renderDash();
+      renderCard();
+      save();
+    });
+  }
+
+  function refreshPlayItems(){
+    var items = PLAY_ITEMS[inst(state.inst).group];
+    var stage = document.querySelector('.stage[data-stage="B"]');
+    if(!stage) return;
+    [].forEach.call(stage.querySelectorAll('li'), function(li, i){
+      var it = items[i]; if(!it) return;
+      li.querySelector('.txt').textContent = it.t;
+      li.querySelector('.item-d').textContent = it.d;
+      li.querySelector('input').setAttribute('aria-label', it.t);
+    });
+  }
+
+  function syncChecks(){
+    [].forEach.call(document.querySelectorAll('.stage li'), function(li){
+      var id = li.getAttribute('data-item');
+      var on = state.checks[id] === true;
+      li.classList.toggle('done', on);
+      li.querySelector('input').checked = on;
+    });
+    CHECKLIST.forEach(function(st){
+      var el = document.querySelector('[data-count="'+st.id+'"]');
+      if(!el) return;
+      var ids = st.id === 'B' ? ['b1','b2','b3','b4','b5'] : st.items.map(function(it){ return it.id; });
+      var n = ids.filter(function(id){ var li=document.querySelector('.stage li[data-item="'+id+'"]'); return li && li.classList.contains('done'); }).length;
+      el.textContent = n + '/' + ids.length;
+    });
+  }
+
+  /* ---------- boarding pass ---------- */
+  function renderCard(){
+    var p = pct();
+    var t = tierFor(p);
+    var c = city(state.city);
+    var d = ddayText();
+
+    $('#cName').textContent = state.name.trim() ? state.name.trim() : 'YOUR NAME';
+    $('#cMajor').textContent = inst(state.inst).label;
+    $('#cCity').textContent = c.en;
+    $('#cCode').textContent = c.code;
+    $('#cDate').textContent = dateEN();
+    $('#cDday').textContent = d.full;
+    $('#cSem').textContent = semText();
+    $('#cPct').textContent = p + '%';
+    $('#cBar').style.width = p + '%';
+    $('#cTier').innerHTML = '<span aria-hidden="true">'+t.icon+'</span> '+t.name;
+
+    var gate = 'MUVAC';
+    if(state.schools.length){
+      var s = school(state.schools[0]);
+      gate = (s && s.portal === 'own') ? 'DIRECT' : 'MUVAC';
+    }
+    $('#cGate').textContent = gate;
+  }
+
+  /* ---------- canvas export ---------- */
+  function rr(ctx, x, y, w, h, r){
+    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+  function font(size, weight, fam){
+    return (weight || 600) + ' ' + size + 'px ' + (fam || '"Iowan Old Style",Palatino,Georgia,"Nanum Myeongjo","Noto Serif KR",serif');
+  }
+  function txt(ctx, s, x, y, f, color, align){
+    ctx.font = f;
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(s, x, y);
+  }
+  function spaced(ctx, s, cx, y, sp, f, color){
+    ctx.font = f; ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var chars = String(s).split('');
+    var widths = chars.map(function(ch){ return ctx.measureText(ch).width; });
+    var total = widths.reduce(function(a,b){ return a + b; }, 0) + sp * (chars.length - 1);
+    var x = cx - total/2;
+    chars.forEach(function(ch, i){ ctx.fillText(ch, x, y); x += widths[i] + sp; });
+  }
+  function fitText(ctx, s, maxW, startSize, weight, fam){
+    var size = startSize;
+    do {
+      ctx.font = font(size, weight, fam);
+      if(ctx.measureText(s).width <= maxW || size <= 20) break;
+      size -= 2;
+    } while(size > 20);
+    return font(size, weight, fam);
+  }
+  function barcode(ctx, x, y, w, h, seed){
+    var n = 42, gap = w / (n * 1.7), cx = x, s = seed || 7;
+    for(var i=0;i<n;i++){
+      s = (s * 9301 + 49297) % 233280;
+      var r = s / 233280;
+      var bw = (r > .66 ? 3.5 : r > .33 ? 2 : 1);
+      var bh = h * (0.72 + 0.28 * ((i*7 % 13)/13));
+      ctx.fillStyle = 'rgba(246,241,231,.55)';
+      ctx.fillRect(cx, y, bw, bh);
+      cx += bw + gap;
+    }
+  }
+
+  function drawCard(){
+    var c = document.getElementById('cardCanvas');
+    var ctx = c.getContext('2d');
+    var W = 1080, H = 1920;
+    var p = pct(), t = tierFor(p), ct = city(state.city), d = ddayText();
+    var name = state.name.trim() || 'YOUR NAME';
+    var major = inst(state.inst).label;
+
+    // background
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#F6F1E7';
+    ctx.fillRect(0, 0, W, H);
+    var g1 = ctx.createRadialGradient(W*0.84, H*0.05, 0, W*0.84, H*0.05, 880);
+    g1.addColorStop(0, 'rgba(176,138,74,.24)');
+    g1.addColorStop(1, 'rgba(176,138,74,0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
+    var g2 = ctx.createRadialGradient(W*0.05, H*0.95, 0, W*0.05, H*0.95, 800);
+    g2.addColorStop(0, 'rgba(15,27,45,.08)');
+    g2.addColorStop(1, 'rgba(15,27,45,0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    // frame
+    ctx.strokeStyle = 'rgba(176,138,74,.45)';
+    ctx.lineWidth = 2;
+    rr(ctx, 46, 46, W-92, H-92, 6);
+    ctx.stroke();
+
+    // header
+    spaced(ctx, 'GERMANY · MUSIKHOCHSCHULE', W/2, 150, 9, font(24, 700, '"Segoe UI",Roboto,sans-serif'), '#7A5A22');
+    txt(ctx, 'BOARDING PASS', W/2, 268, font(92, 500), '#0F1B2D', 'center');
+    txt(ctx, semText().indexOf('SS') === 0 ? '2027 SUMMERSEMESTER' : '2027/28 WINTERSEMESTER', W/2, 318, font(26, 600, '"Segoe UI",Roboto,sans-serif'), '#5B6474', 'center');
+    ctx.strokeStyle = 'rgba(176,138,74,.6)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(W/2 - 40, 352); ctx.lineTo(W/2 + 40, 352); ctx.stroke();
+
+    // ticket
+    var tx = 76, ty = 420, tw = 928, th = 900;
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,27,45,.35)';
+    ctx.shadowBlur = 50;
+    ctx.shadowOffsetY = 26;
+    var g3 = ctx.createLinearGradient(tx, ty, tx + tw, ty + th);
+    g3.addColorStop(0, '#17263F');
+    g3.addColorStop(.55, '#0F1B2D');
+    g3.addColorStop(1, '#0C1626');
+    ctx.fillStyle = g3;
+    rr(ctx, tx, ty, tw, th, 26);
+    ctx.fill();
+    ctx.restore();
+
+    // ticket inner gold hairline
+    ctx.strokeStyle = 'rgba(176,138,74,.42)';
+    ctx.lineWidth = 1.5;
+    rr(ctx, tx+10, ty+10, tw-20, th-20, 20);
+    ctx.stroke();
+
+    // top row
+    spaced(ctx, 'BOARDING PASS', tx + 250, ty + 62, 6, font(21, 700, '"Segoe UI",Roboto,sans-serif'), '#D9B678');
+    txt(ctx, 'CLASS · PREP', tx + tw - 42, ty + 62, font(19, 700, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.45)', 'right');
+    ctx.strokeStyle = 'rgba(246,241,231,.16)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([6, 8]);
+    ctx.beginPath(); ctx.moveTo(tx+42, ty+92); ctx.lineTo(tx+tw-42, ty+92); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // passenger
+    txt(ctx, 'PASSENGER', tx + 44, ty + 142, font(18, 700, '"Segoe UI",Roboto,sans-serif'), '#C9A467');
+    txt(ctx, name, tx + 44, ty + 208, fitText(ctx, name, 560, 62, 500), '#FCF8EF');
+    txt(ctx, 'INSTRUMENT', tx + 640, ty + 142, font(18, 700, '"Segoe UI",Roboto,sans-serif'), '#C9A467');
+    txt(ctx, major, tx + 640, ty + 198, fitText(ctx, major, 240, 36, 600, '"Segoe UI",Roboto,sans-serif'), '#F1E9D8');
+
+    // route
+    txt(ctx, 'FROM', tx + 44, ty + 296, font(17, 700, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.42)');
+    txt(ctx, 'SEOUL', tx + 44, ty + 352, font(46, 500), '#FCF8EF');
+    txt(ctx, 'ICN', tx + 44, ty + 382, font(18, 600, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.45)');
+
+    txt(ctx, 'TO', tx + 600, ty + 296, font(17, 700, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.42)');
+    txt(ctx, ct.en, tx + 600, ty + 352, fitText(ctx, ct.en, 280, 46, 500), '#FCF8EF');
+    txt(ctx, ct.code, tx + 600, ty + 382, font(18, 600, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.45)');
+
+    // plane line
+    var ly = ty + 330;
+    ctx.strokeStyle = 'rgba(217,182,120,.55)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(tx + 300, ly);
+    ctx.lineTo(tx + 540, ly);
+    ctx.stroke();
+    ctx.fillStyle = '#D9B678';
+    ctx.beginPath();
+    ctx.moveTo(tx + 562, ly);
+    ctx.lineTo(tx + 540, ly - 9);
+    ctx.lineTo(tx + 540, ly + 9);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(tx + 300, ly, 4, 0, Math.PI*2);
+    ctx.fill();
+
+    // date row
+    txt(ctx, 'DATE', tx + 44, ty + 452, font(17, 700, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.42)');
+    txt(ctx, dateEN(), tx + 44, ty + 492, font(30, 600, '"Segoe UI",Roboto,sans-serif'), '#F1E9D8');
+    txt(ctx, 'D-DAY', tx + 400, ty + 452, font(17, 700, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.42)');
+    txt(ctx, d.full, tx + 400, ty + 492, font(30, 600, '"Segoe UI",Roboto,sans-serif'), '#F1E9D8');
+    txt(ctx, 'GATE', tx + 700, ty + 452, font(17, 700, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.42)');
+    txt(ctx, (state.schools.length && school(state.schools[0]) && school(state.schools[0]).portal === 'own') ? 'DIRECT' : 'MUVAC', tx + 700, ty + 492, font(30, 600, '"Segoe UI",Roboto,sans-serif'), '#F1E9D8');
+
+    // perforation
+    var dy = ty + 556;
+    ctx.strokeStyle = 'rgba(246,241,231,.22)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([10, 10]);
+    ctx.beginPath(); ctx.moveTo(tx + 34, dy); ctx.lineTo(tx + tw - 34, dy); ctx.stroke();
+    ctx.setLineDash([]);
+    // notches
+    ctx.fillStyle = '#F6F1E7';
+    ctx.beginPath(); ctx.arc(tx, dy, 15, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(tx + tw, dy, 15, 0, Math.PI*2); ctx.fill();
+
+    // stub: percent
+    txt(ctx, 'PREP RATE', tx + 44, dy + 78, font(17, 700, '"Segoe UI",Roboto,sans-serif'), '#C9A467');
+    txt(ctx, p + '%', tx + 44, dy + 186, font(104, 500), '#D9B678');
+    // progress bar
+    var bx = tx + 300, by = dy + 140, bw = 330, bh = 14;
+    ctx.fillStyle = 'rgba(246,241,231,.16)';
+    rr(ctx, bx, by, bw, bh, 7); ctx.fill();
+    if(p > 0){
+      ctx.fillStyle = '#D9B678';
+      rr(ctx, bx, by, Math.max(10, bw * p / 100), bh, 7); ctx.fill();
+    }
+    txt(ctx, t.icon + ' ' + t.name, bx, by + 62, fitText(ctx, t.icon + ' ' + t.name, 330, 30, 600, '"Segoe UI","Apple SD Gothic Neo",Roboto,sans-serif'), 'rgba(246,241,231,.85)');
+    txt(ctx, majorsSubtitle(), bx, by - 34, font(18, 600, '"Segoe UI","Apple SD Gothic Neo",Roboto,sans-serif'), 'rgba(246,241,231,.42)');
+
+    // barcode
+    barcode(ctx, tx + 690, dy + 60, 190, 78, 13 + p);
+    txt(ctx, 'PREP-PASS · ' + p + '%', tx + tw - 44, dy + 172, font(16, 600, '"Segoe UI",Roboto,sans-serif'), 'rgba(246,241,231,.5)', 'right');
+
+    // bottom
+    txt(ctx, '연습실 새싹에서 독일 음대생까지', W/2, 1470, font(34, 500), '#0F1B2D', 'center');
+    ctx.strokeStyle = 'rgba(176,138,74,.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W/2 - 30, 1500); ctx.lineTo(W/2 + 30, 1500); ctx.stroke();
+    txt(ctx, 'D-Day · 공통 레퍼토리 · 4단계 체크리스트', W/2, 1546, font(23, 600, '"Segoe UI","Apple SD Gothic Neo",Roboto,sans-serif'), '#5B6474', 'center');
+
+    txt(ctx, 'leamusicapply-alt.github.io/prep', W/2, 1712, font(26, 700, '"Segoe UI",Roboto,sans-serif'), '#7A5A22', 'center');
+    txt(ctx, '로그인 없이 무료 · 3분이면 내 준비율', W/2, 1752, font(20, 600, '"Segoe UI","Apple SD Gothic Neo",Roboto,sans-serif'), '#7C8595', 'center');
+
+    return c;
+  }
+
+  function majorsSubtitle(){
+    var g = inst(state.inst).group;
+    return ({strings:'Strings', piano:'Piano', voice:'Voice', woodwind:'Woodwinds', brass:'Brass', percussion:'Percussion'})[g] || 'Music';
+  }
+
+  /* ---------- download ---------- */
+  function download(){
+    var c = drawCard();
+    var base = 'boarding-pass-' + (state.name.trim() ? state.name.trim().replace(/[\\/:*?"<>|\s]+/g, '-') : 'prep') + '-' + pct() + 'pct';
+    function go(url, cb){
+      var a = document.createElement('a');
+      a.href = url; a.download = base + '.png';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ a.remove(); if(cb) cb(); }, 400);
+    }
+    try{
+      if(c.toBlob){
+        c.toBlob(function(blob){
+          if(!blob){ toast('이미지 생성에 실패했어요. 다시 한 번 눌러 주세요.'); return; }
+          var url = URL.createObjectURL(blob);
+          go(url, function(){ setTimeout(function(){ URL.revokeObjectURL(url); }, 4000); });
+          toast('보딩패스 PNG를 저장했어요.');
+        }, 'image/png');
+      } else {
+        go(c.toDataURL('image/png'));
+        toast('보딩패스 PNG를 저장했어요.');
+      }
+    }catch(e){
+      toast('저장이 막혔다면 카드를 길게 눌러 이미지로 저장해 보세요.');
+    }
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- build selects ---------- */
+  function buildSelects(){
+    $('#fInst').innerHTML = INSTRUMENTS.map(function(i){
+      return '<option value="'+i.id+'">'+i.label+'</option>';
+    }).join('');
+    $('#fCity').innerHTML = CITIES.map(function(c){
+      return '<option value="'+c.id+'">'+c.label+'</option>';
+    }).join('');
+  }
+
+  function syncInputs(){
+    $('#fName').value = state.name;
+    $('#fInst').value = inst(state.inst).id;
+    $('#fCity').value = city(state.city).id;
+    $('#fDate').value = state.date;
+  }
+
+  /* ---------- events ---------- */
+  function bind(){
+    var nameTimer = null;
+    $('#fName').addEventListener('input', function(e){
+      var v = e.target.value;
+      state.name = v.slice(0, 18);
+      clearTimeout(nameTimer);
+      nameTimer = setTimeout(function(){
+        renderCard(); save();
+      }, 120);
+    });
+
+    $('#fInst').addEventListener('change', function(e){
+      state.inst = e.target.value;
+      refreshPlayItems();
+      renderRep();
+      renderCard();
+      save();
+    });
+
+    $('#fCity').addEventListener('change', function(e){
+      state.city = e.target.value;
+      renderCard();
+      save();
+    });
+
+    $('#fDate').addEventListener('change', function(e){
+      state.date = e.target.value;
+      renderDash();
+      renderCard();
+      save();
+    });
+
+    $('#resetBtn').addEventListener('click', function(){
+      if(!window.confirm('입력한 내용과 체크를 모두 지우고 처음부터 시작할까요?')) return;
+      try{ localStorage.removeItem(STORE); }catch(e){}
+      state = {name:'', inst:'violin', city:'berlin', date:'2027-10-01', schools:[], checks:{}};
+      syncInputs();
+      syncSchools();
+      syncChecks();
+      renderDash();
+      renderRep();
+      renderCard();
+      save();
+      toast('처음 상태로 돌아갔어요.');
+    });
+
+    $('#downloadBtn').addEventListener('click', download);
+  }
+
+  /* ---------- init ---------- */
+  load();
+  buildSelects();
+  buildSchools();
+  buildChecklist();
+  bind();
+  syncInputs();
+  syncSchools();
+  syncChecks();
+  renderDash();
+  renderRep();
+  renderCard();
+
+  // expose a tiny hook for QA (harmless)
+  window.__prepPass = { state: state, draw: drawCard };
+})();
+</script>
+</body>
+</html>
