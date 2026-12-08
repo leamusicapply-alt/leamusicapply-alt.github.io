@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=520">
+<title>mobile preview · 396px</title>
+<style>
+  html,body{margin:0;background:#0f1b2d}
+  .stage{width:396px;height:905px;margin:0 auto;background:#F6F1E7;overflow:hidden}
+  iframe{width:396px;height:905px;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="stage"><iframe id="f" src="/global/cn/"></iframe></div>
+<script>
+  if (location.hash) {
+    document.getElementById('f').src = '/global/cn/' + location.hash;
+  }
+</script>
+</body>
+</html>
